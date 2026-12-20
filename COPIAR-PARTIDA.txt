@@ -1,0 +1,56 @@
+BAR RUSH 3D  |  CÓMO TRASLADAR TU PARTIDA
+
+Si en la versión anterior ya aparece «Exportar o importar partida», abre
+esa opción dentro de Ajustes, descarga el JSON y ve directamente al paso 2.
+Si la versión anterior no tiene ese botón, empieza con el paso 1.
+
+Tu progreso está guardado en el navegador donde jugaste. La web nueva tiene
+su propio almacenamiento. Deja abierta la partida anterior hasta que hayas
+comprobado que todo está bien. No borres los datos del navegador.
+
+1. COPIA EL GUARDADO DE LA WEB ORIGINAL
+
+• Abre la dirección original en el mismo ordenador, navegador y perfil
+  donde jugabas. Comprueba que ves tu nivel y termina la serie en curso.
+• En Edge o Chrome, pulsa F12 o Ctrl + Mayús + I.
+• Busca la pestaña Aplicación (Application). Si está oculta, abre el menú
+  de más pestañas de las herramientas de desarrollo.
+• En Almacenamiento local (Local Storage), elige el dominio del juego.
+  Busca la clave del modo que quieres trasladar.
+
+  bar-rush.es.game.v2           Juego actual
+  bar-rush.es.game.v1           Modo clásico
+
+• Copia el contenido completo de la columna Valor (Value) de esa fila.
+  Puedes seleccionar la fila, abrir el menú contextual y elegir Copiar valor
+  si está disponible. Si usas la celda, selecciona su texto completo y pulsa
+  Ctrl + C. Debe empezar por { y terminar en }. No modifiques el valor.
+• Si quieres una copia de seguridad, pega el texto en el Bloc de notas y
+  guárdalo como archivo de texto UTF-8. Utiliza un archivo para cada modo.
+  Guárdalos fuera de la carpeta que vayas a publicar.
+
+2. IMPORTA LA PARTIDA EN GITHUB PAGES O EN JUGAR.HTML
+
+• Abre el nuevo enlace publicado o JUGAR.html. Cierra las demás pestañas
+  del juego en ese mismo dominio. Pulsa el engranaje de Ajustes y elige
+  «Exportar o importar partida».
+• Abre «Pegar el guardado en texto», pega el valor y pulsa «Revisar partida».
+  También puedes elegir directamente un archivo TXT o JSON guardado.
+• Comprueba el nivel y las repeticiones. Si coinciden, pulsa «Restaurar
+  partida» y «Continuar jugando». Si la vista previa no coincide, cancela.
+• Si usabas los dos modos, repite el proceso para el otro. Cada importación
+  individual respeta el progreso del otro modo. Antes de importar se conserva
+  una copia de los guardados existentes, accesible en «Revisar copia anterior».
+
+3. HAZ COPIAS PARA EL FUTURO
+
+En la nueva versión, Ajustes → Exportar o importar partida → Exportar partida
+descarga un solo archivo JSON con ambos modos si los has usado. Para llevarlo
+a otro equipo, elige ese archivo desde la misma pantalla y revisa sus datos.
+
+Si juegas primero en JUGAR.html, vuelve a exportar el JSON antes de pasar
+a GitHub Pages. Una partida antigua sin ubicación se abre a la entrada
+del parque. Conserva tu progreso y podrás moverte con W, A, S y D.
+
+El archivo JSON es personal. Evita subirlo al repositorio público. La partida
+original permanece en su navegador. Las dos copias avanzarán por separado.

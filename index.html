@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11111e">
+<meta name="description" content="Entrena, encadena repeticiones y domina siete skills en Bar Rush, un juego incremental de calistenia en 3D.">
+<title>Bar Rush 3D · Calistenia</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="next.css">
+<link rel="stylesheet" href="./mundo/vista.css">
+</head>
+<body>
+<header>
+ <div class="brand" role="img" aria-label="Bar Rush 3D">
+  <img src="icon.svg" alt="" width="45" height="45">
+  <svg viewBox="0 0 178 32" aria-hidden="true">
+   <g transform="translate(6 2) skewX(-11)" fill="#f7f6ff" fill-rule="evenodd">
+    <path d="M0 0H19L22 3V11L19 14L22 16V24L18 28H0ZM8 6V11H14V6ZM8 17V22H14V17Z"/>
+    <path d="M24 28V4L28 0H43L46 4V28H38V19H32V28ZM32 6V13H38V6Z"/>
+    <path id="letter" d="M49 28V0H68L71 3V15L67 18L72 28H63L59 19H57V28ZM57 6V13H63V6Z"/>
+    <g fill="#ffca37">
+     <use href="#letter" x="27"/>
+     <path d="M100 0H108V21H114V0H122V24L118 28H104L100 24Z"/>
+     <path d="M124 3L128 0H145V7H132V11H142L146 15V24L142 28H124V21H138V17H128L124 13Z"/>
+     <path d="M148 0H156V10H163V0H171V28H163V17H156V28H148Z"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <div class="resources">
+   <div class="stat power"><span data-px="bolt"></span><div><strong id="bank">0</strong><small>Fuerza general</small></div></div>
+   <div class="stat manual"><span id="perPic"></span><div><strong id="per">+1</strong><small id="perLabel">Por rep.</small></div></div>
+   <div class="stat passive"><span data-px="timer"></span><div><strong id="rate">+0</strong><small>Automático/s</small></div></div>
+ </div>
+ <nav aria-label="Opciones de juego">
+   <button id="today" class="tool wide" data-act="day" title="Multiplicador diario"><span data-i="sun"></span><b id="dayName">Hoy</b><strong id="boost">×1</strong></button>
+   <button id="sound" class="tool" aria-label="Silenciar sonido" title="Sonido"></button>
+   <button id="settings" class="tool" aria-label="Ajustes" title="Ajustes"><span data-i="gear"></span></button>
+ </nav>
+</header>
+<main>
+ <nav aria-label="Menú principal" id="rail"></nav>
+ <section class="court" id="court" aria-label="Zona de entrenamiento">
+  <canvas id="park" aria-label="Atleta entrenando en el parque"></canvas>
+  <div class="shade"></div>
+  <div class="hud">
+   <button class="panel xp" id="xp" data-act="profile" title="Progreso y prestigio">
+    <span data-px="badge"></span>
+    <div><div class="row"><b id="rank">Novato</b><strong id="lvl">Nv. 1</strong></div>
+    <div class="meter"><div id="xpFill"></div></div>
+    <small id="xpNum">0 / 50 XP</small></div>
+   </button>
+   <button class="panel combo" id="combo" data-act="help" title="Cómo funciona el combo">
+    <span data-px="fire"></span>
+    <div><div class="row"><b>Combo</b><strong id="multi">×1</strong></div>
+     <div id="streak" aria-hidden="true"></div>
+    </div>
+   </button>
+  </div>
+  <div id="numbers" aria-hidden="true"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div class="controls">
+    <div id="runInfo" hidden></div>
+    <button id="move" title="Elegir entrenamiento" data-act="list"><span></span><b id="moveTitle">Flexiones</b><span></span></button>
+    <div class="actionPair">
+     <button id="train" aria-keyshortcuts="Space" aria-label="Entrenar" title="Entrena una vez o mantén pulsado para repetir">
+      <span data-i="bolt"></span><b id="actionName">Entrenar</b><kbd>Espacio</kbd>
+      <span id="cooldown"></span>
+     </button>
+     <button id="repeat" type="button" aria-pressed="false" title="Repetir automáticamente mientras juegas"></button>
+    </div>
+  </div>
+  <button class="place" id="place" aria-label="Cambiar de zona" title="Cambiar de zona" data-act="zones"><span data-i="pin"></span><b id="location">Parque urbano</b></button>
+ </section>
+ <aside>
+  <div class="dockHeader"><h1 id="pageName">Mis atributos</h1><div id="extra"></div></div>
+  <div id="panel" tabindex="-1"></div>
+  <div class="questWrap">
+   <button id="quest" aria-label="Misión actual" data-act="claim">
+    <div class="questText">
+     <div class="qTop"><span data-i="target"></span><span id="qTag">Misión actual</span></div>
+     <strong id="qLabel">Haz 15 flexiones</strong>
+     <div class="qMeter"><div class="meter"><div id="qFill"></div></div><b id="qCount">0 / 15</b></div>
+    </div>
+    <div class="reward"><span data-px="chest"></span><b id="prize"></b></div>
+   </button>
+  </div>
+ </aside>
+</main>
+<dialog id="dialog" aria-labelledby="modalName">
+ <div class="modalTop"><h2 id="modalName"></h2><button class="tool" id="close" aria-label="Cerrar" data-act="close"><span data-i="close"></span></button></div>
+ <div id="modalBody"></div>
+</dialog>
+<noscript>Activa JavaScript en tu navegador para jugar a Bar Rush.</noscript>
+<script type="module">
+if(location.protocol==='file:')location.replace('./JUGAR.html')
+else await import('./app.js')
+</script>
+</body>
+</html>

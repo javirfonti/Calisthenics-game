@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11111e">
+<title>Partidas · Bar Rush 3D</title>
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./partidas.css">
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="logo"><img src="./icon.svg" width="38" height="38" alt="">BAR <span>RUSH 3D</span></div>
+  <a id="back" class="back" href="./index.html">Volver al juego</a>
+ </div>
+ <h1>Mis partidas</h1>
+ <p class="lead">Llévate tu progreso a otro navegador o a otra web. El archivo se guarda en tu dispositivo.</p>
+ <div role="status" id="status" hidden></div>
+ <div class="columns">
+  <section>
+   <h2>En este navegador</h2>
+   <div id="mine"></div>
+   <p id="issue" hidden></p>
+   <a class="cta" id="export" hidden>Exportar partida</a>
+   <p id="downloadHelp" hidden>Guarda el archivo JSON en un lugar privado. Incluye los dos modos si has jugado a ambos.</p>
+   <button id="undo" class="soft" type="button" hidden>Revisar copia anterior</button>
+  </section>
+  <section>
+   <h2>Importar partida</h2>
+   <p>Selecciona una copia de Bar Rush para revisar su contenido antes de restaurar.</p>
+   <label class="picker">Elegir archivo JSON<input id="file" type="file" accept=".json,.txt,application/json,text/plain" aria-label="Elegir archivo JSON"></label>
+   <details id="manual">
+    <summary>Pegar el guardado en texto</summary>
+    <p>Si la versión anterior carece del botón de exportación, puedes copiar el valor guardado desde el navegador.</p>
+    <details class="instructions">
+     <summary>Cómo copiarlo en Chrome o Edge</summary>
+     <p>Abre el juego original donde tienes la partida. Pulsa F12 y abre <b>Aplicación</b> (Application). En <b>Almacenamiento local</b> (Local Storage), elige el dominio del juego.</p>
+     <p>En la fila <code>bar-rush.es.game.v2</code> copia el valor completo, desde la primera llave hasta la última. Vuelve aquí, pégalo y revísalo. Para el modo clásico, repite el proceso con <code>bar-rush.es.game.v1</code>.</p>
+    </details>
+    <label for="raw">Datos de la partida</label>
+    <textarea id="raw" placeholder="Pega aquí el texto de tu partida" rows="4" spellcheck="false" autocomplete="off"></textarea>
+    <button class="soft" id="review">Revisar partida</button>
+   </details>
+  </section>
+ </div>
+ <section id="preview" hidden>
+  <h2>Revisar la importación</h2>
+  <div id="summary"></div>
+  <p>Solo se sustituirán las partidas de los modos que aparecen aquí. Antes de importar, se conservará una copia del progreso actual. Cierra las demás pestañas del juego.</p>
+  <div class="buttons"><button id="confirm" class="cta">Restaurar partida</button><button id="cancel" class="soft">Cancelar</button></div>
+ </section>
+ <div id="next" hidden><a class="cta" id="resume" href="./index.html">Continuar jugando</a></div>
+ <noscript>Activa JavaScript para gestionar las partidas.</noscript>
+</div>
+<script type="module">
+if(location.protocol==='file:')location.replace('./JUGAR.html#partidas')
+else await import('./partidas.js')
+</script>
+</body>
+</html>
